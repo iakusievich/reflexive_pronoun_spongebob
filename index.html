@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bikini Bottom Reflexives — SpongeBob English Lesson</title>
+  <style>
+    :root {
+      --sponge-yellow: #ffe63b;
+      --sponge-gold: #f5b700;
+      --ocean-deep: #0077b6;
+      --ocean-mid: #0096c7;
+      --ocean-light: #caf0f8;
+      --coral: #ff6b6b;
+      --mint: #2ec4b6;
+      --lavender: #9b5de5;
+      --ink: #132a4a;
+      --card-bg: #ffffff;
+      --border: #132a4a;
+      --shadow: 4px 4px 0px #132a4a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.35) 0 18px, transparent 20px),
+        radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.28) 0 28px, transparent 30px),
+        radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.2) 0 36px, transparent 38px),
+        linear-gradient(180deg, #00b4d8 0%, #0077b6 55%, #023e8a 100%);
+      min-height: 100vh;
+      padding: 20px 14px 60px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header & Scoreboard */
+    .hero {
+      background: var(--sponge-yellow);
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 6px 6px 0 var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "🍍";
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      font-size: 3.4rem;
+      opacity: 0.25;
+      transform: rotate(12deg);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--ocean-light);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.8vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      max-width: 720px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+
+    .xp-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      width: 170px;
+      height: 12px;
+      background: #e9ecef;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint), #80ed99);
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .tab-btn {
+      background: var(--ocean-light);
+      color: var(--ink);
+      border: 2.5px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: var(--sponge-yellow);
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 5px 5px 0 var(--border);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Grammar Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 2px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--sponge-yellow);
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fcff;
+    }
+
+    .callout {
+      background: #fff8d6;
+      border-left: 5px solid var(--sponge-gold);
+      border-top: 2px solid var(--border);
+      border-right: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .callout.warn {
+      background: #ffe8e8;
+      border-left-color: var(--coral);
+    }
+
+    /* Idioms Grid */
+    .idiom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .idiom-card {
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #f4fbff;
+    }
+
+    .idiom-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ocean-deep);
+      margin-bottom: 4px;
+    }
+
+    .idiom-ua {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .idiom-ex {
+      font-size: 0.9rem;
+      font-style: italic;
+      background: #fff;
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    /* Exercises */
+    .q-item {
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+      background: #fcfdff;
+    }
+
+    .q-prompt {
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    select, input[type="text"], textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .btn {
+      background: var(--sponge-yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--border);
+      transition: transform 0.1s ease;
+      margin-right: 8px;
+      margin-top: 6px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn.secondary {
+      background: var(--ocean-light);
+    }
+
+    .btn.mint {
+      background: #80ed99;
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .ok { color: #0f766e; }
+    .err { color: #be123c; }
+
+    /* Reading & Interactive Words */
+    .story-box {
+      background: #fffdf2;
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+
+    .hl {
+      background: #fff07c;
+      border-bottom: 2px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .hl:hover {
+      background: #ffd43b;
+    }
+
+    .inspector {
+      margin-top: 12px;
+      background: var(--ocean-light);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 46px;
+    }
+
+    /* Speaking Cards */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .speak-card {
+      background: #fff9db;
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .speak-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--sponge-yellow);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 7px;
+      margin-bottom: 6px;
+    }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #f1f5f9;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-weight: 800;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .word-chip {
+      background: #e0f2fe;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .word-chip:hover {
+      background: var(--sponge-yellow);
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 18px; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">🌊 BIKINI BOTTOM ENGLISH • TEEN EDITION (A2–B1)</div>
+      <h1>SpongeBob &amp; Reflexive Pronouns + Cool Expressions</h1>
+      <p class="subtitle">
+        Привіт! Сьогодні ми поринемо у Бікіні Боттом разом із Губкою Бобом, Сенді, Патріком і Сквідвардом,
+        щоб розібратися з <strong>reflexive pronouns</strong> (<em>myself, yourself, itself...</em>) і крутими фразами на кшталт
+        <strong>Help yourself!</strong> та <strong>Make yourself at home!</strong>
+      </p>
+
+      <div class="topbar">
+        <div class="xp-box">
+          <span>⭐ Jellyfish Points: <span id="xp-score">0</span> / 100</span>
+          <div class="progress-wrap" aria-label="Прогрес уроку">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <button class="btn secondary" onclick="resetLesson()">🔄 Почати спочатку</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Розділи уроку">
+      <button class="tab-btn active" data-tab="rules">1. Правила і Фрази</button>
+      <button class="tab-btn" data-tab="controlled">2. Controlled Practice</button>
+      <button class="tab-btn" data-tab="reading">3. Reading &amp; Clues</button>
+      <button class="tab-btn" data-tab="semi">4. Semi-Controlled</button>
+      <button class="tab-btn" data-tab="freer">5. Speaking &amp; Freer</button>
+    </nav>
+
+    <!-- TAB 1: RULES & IDIOMS -->
+    <section id="rules" class="section active">
+      <div class="card">
+        <h2>🍍 Частина А: Коли ми використовуємо Reflexive Pronouns?</h2>
+        <p>
+          Зворотні займенники показують, що <strong>дія спрямована на саму людину/предмет</strong> або що хтось зробив щось <strong>самостійно (без допомоги)</strong>.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Особа / Subject</th>
+              <th>Reflexive Pronoun</th>
+              <th>Приклад з Bikini Bottom</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>I</strong></td>
+              <td><strong>myself</strong></td>
+              <td>I made a Krabby Patty <strong>myself</strong>!</td>
+            </tr>
+            <tr>
+              <td><strong>you</strong> (один / до тебе)</td>
+              <td><strong>yourself</strong></td>
+              <td>Don't blame <strong>yourself</strong>, Patrick!</td>
+            </tr>
+            <tr>
+              <td><strong>he</strong></td>
+              <td><strong>himself</strong></td>
+              <td>Squidward taught <strong>himself</strong> to play clarinet.</td>
+            </tr>
+            <tr>
+              <td><strong>she</strong></td>
+              <td><strong>herself</strong></td>
+              <td>Sandy built a rocket <strong>herself</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>it</strong></td>
+              <td><strong>itself</strong></td>
+              <td>Gary's bowl doesn't clean <strong>itself</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>we</strong></td>
+              <td><strong>ourselves</strong></td>
+              <td>We organized the jellyfishing trip <strong>ourselves</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>you</strong> (багато / ви)</td>
+              <td><strong>yourselves</strong></td>
+              <td>Guys, take care of <strong>yourselves</strong> in Rock Bottom!</td>
+            </tr>
+            <tr>
+              <td><strong>they</strong></td>
+              <td><strong>themselves</strong></td>
+              <td>The customers served <strong>themselves</strong> drinks.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          <strong>💡 Два головні супер-значення:</strong><br />
+          1) <strong>Дія на себе:</strong> <em>SpongeBob hurt <strong>himself</strong> while lifting a heavy spatula.</em> (Боб зробив боляче собі).<br />
+          2) <strong>by + reflexive = «сам / самостійно (без допомоги)»:</strong> <em>Patrick tied his shoes <strong>by himself</strong>!</em> (= alone / without help).
+        </div>
+
+        <div class="callout warn">
+          <strong>⚠️ Підліткова пастка (НЕ використовуємо reflexive!):</strong><br />
+          З дієсловами <strong>feel, relax, concentrate, meet, wash/dress</strong> в англійській зазвичай <u>не ставимо</u> займенник, якщо немає особливого сенсу:<br />
+          ❌ <em>I feel myself tired today.</em> → ✅ <em>I <strong>feel</strong> tired today.</em><br />
+          ❌ <em>Let's meet ourselves at the mall.</em> → ✅ <em>Let's <strong>meet</strong> at the mall.</em>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>💬 Частина Б: Корисні фрази та ідіоми з Reflexive Pronouns</h2>
+        <p>Ці вирази звучать дуже природно в живій англійській — у гостях, у чатах, у школі та в подорожах.</p>
+
+        <div class="idiom-grid">
+          <div class="idiom-card">
+            <div class="idiom-title">1. Help yourself! / Help yourselves!</div>
+            <div class="idiom-ua">Пригощайся! / Бери без сорому! / Користуйся!</div>
+            <div class="idiom-ex">"There are extra fries on the table — help yourself!"</div>
+          </div>
+
+          <div class="idiom-card">
+            <div class="idiom-title">2. Make yourself at home!</div>
+            <div class="idiom-ua">Почувайся як удома! (не соромся)</div>
+            <div class="idiom-ex">"Sandy opened the treedome door: 'Sit down and make yourself at home!'"</div>
+          </div>
+
+          <div class="idiom-card">
+            <div class="idiom-title">3. Enjoy yourself! / Have fun!</div>
+            <div class="idiom-ua">Гарно проведи час! / Насолоджуйся!</div>
+            <div class="idiom-ex">"You're going to a concert tonight? Enjoy yourself!"</div>
+          </div>
+
+          <div class="idiom-card">
+            <div class="idiom-title">4. Behave yourself!</div>
+            <div class="idiom-ua">Поводься чемно / не бешкетуй!</div>
+            <div class="idiom-ex">"Patrick, behave yourself in Mrs. Puff's boating school!"</div>
+          </div>
+
+          <div class="idiom-card">
+            <div class="idiom-title">5. By myself / on my own</div>
+            <div class="idiom-ua">Сам / наодинці / без сторонньої допомоги</div>
+            <div class="idiom-ex">"I like studying in a café by myself with headphones."</div>
+          </div>
+
+          <div class="idiom-card">
+            <div class="idiom-title">6. Talk to yourself / Kick yourself</div>
+            <div class="idiom-ua">Говорити сам із собою / картати себе (шкодувати про помилку)</div>
+            <div class="idiom-ex">"I forgot my homework again — I could kick myself!"</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CONTROLLED PRACTICE -->
+    <section id="controlled" class="section">
+      <div class="card">
+        <h2>🎯 Controlled Practice 1: Обери правильний займенник</h2>
+        <p>Обери варіант із випадаючого списку і натисни <strong>«Перевірити»</strong>.</p>
+
+        <div class="q-item">
+          <div class="q-prompt">1. SpongeBob looked at ________ in the mirror before his big shift.</div>
+          <select id="c1">
+            <option value="">-- обери --</option>
+            <option value="himself">himself</option>
+            <option value="itself">itself</option>
+            <option value="him">him</option>
+          </select>
+          <button class="btn" onclick="checkSelect('c1', 'himself', 'c1-fb', 10)">Перевірити</button>
+          <div class="feedback" id="c1-fb"></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-prompt">2. Sandy and I baked blueberry pies all by ________.</div>
+          <select id="c2">
+            <option value="">-- обери --</option>
+            <option value="themselves">themselves</option>
+            <option value="ourselves">ourselves</option>
+            <option value="yourselves">yourselves</option>
+          </select>
+          <button class="btn" onclick="checkSelect('c2', 'ourselves', 'c2-fb', 10)">Перевірити</button>
+          <div class="feedback" id="c2-fb"></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-prompt">3. "Hey, Pearl, there's iced tea in the fridge. Help ________!"</div>
+          <select id="c3">
+            <option value="">-- обери --</option>
+            <option value="yourself">yourself</option>
+            <option value="herself">herself</option>
+            <option value="myself">myself</option>
+          </select>
+          <button class="btn" onclick="checkSelect('c3', 'yourself', 'c3-fb', 10)">Перевірити</button>
+          <div class="feedback" id="c3-fb"></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-prompt">4. The automatic bubble machine turned ________ off after ten minutes.</div>
+          <select id="c4">
+            <option value="">-- обери --</option>
+            <option value="itself">itself</option>
+            <option value="himself">himself</option>
+            <option value="themselves">themselves</option>
+          </select>
+          <button class="btn" onclick="checkSelect('c4', 'itself', 'c4-fb', 10)">Перевірити</button>
+          <div class="feedback" id="c4-fb"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>✍️ Controlled Practice 2: Впиши слово самостійно</h2>
+        <p>Впиши потрібну форму reflexive pronoun (<em>myself, yourself, himself, herself, itself, ourselves, yourselves, themselves</em>).</p>
+
+        <div class="q-item">
+          <div class="q-prompt">5. Patrick accidentally sat on his own ice cream and laughed at ________.</div>
+          <input type="text" id="t1" placeholder="напиши слово..." />
+          <button class="btn" onclick="checkText('t1', ['himself'], 't1-fb', 10)">Перевірити</button>
+          <div class="feedback" id="t1-fb"></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-prompt">6. I didn't buy this hoodie — I customized it ________ with fabric markers.</div>
+          <input type="text" id="t2" placeholder="напиши слово..." />
+          <button class="btn" onclick="checkText('t2', ['myself'], 't2-fb', 10)">Перевірити</button>
+          <div class="feedback" id="t2-fb"></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-prompt">7. "Kids, if you get lost in Kelp Forest, stay calm and protect ________."</div>
+          <input type="text" id="t3" placeholder="напиши слово..." />
+          <button class="btn" onclick="checkText('t3', ['yourselves'], 't3-fb', 10)">Перевірити</button>
+          <div class="feedback" id="t3-fb"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: READING -->
+    <section id="reading" class="section">
+      <div class="card">
+        <h2>📖 Reading: A Wild Sleepover at Sandy's Treedome</h2>
+        <p>Прочитай текст і <strong>клікни на виділені слова/фрази</strong>, щоб подивитися розбір значення та граматики.</p>
+
+        <div class="story-box">
+          Last Friday night, SpongeBob and Patrick visited Sandy's treedome for a movie marathon. As soon as they walked in, Sandy smiled and said, <span class="hl" data-info="<strong>Make yourselves at home!</strong> — звернення до двох друзів (plural <em>yourselves</em>). Означає: «Почувайтеся як удома, не соромтеся»." onclick="inspect(this)">"Make yourselves at home!"</span> She had already set up a huge screen <span class="hl" data-info="<strong>all by herself</strong> — сама, без сторонньої допомоги (<em>by + herself</em>)." onclick="inspect(this)">all by herself</span>.<br /><br />
+          Patrick spotted a bowl of seaweed chips and didn't wait a second. SpongeBob chuckled, <span class="hl" data-info="<strong>Help yourself!</strong> — бери / пригощайся. Тут звернення до Патріка в однині (<em>yourself</em>)." onclick="inspect(this)">"Help yourself, Patrick, just don't spill salsa on the rug!"</span> Five minutes later, Patrick dropped a chip on his shirt and started <span class="hl" data-info="<strong>laughing at himself</strong> — сміятися із самого себе (дія спрямована на самого Патріка)." onclick="inspect(this)">laughing at himself</span>.<br /><br />
+          Meanwhile, Squidward was at home practicing his clarinet. He recorded a track and listened to <span class="hl" data-info="<strong>himself</strong> — Сквідвард слухає самого себе (об'єкт дії збігається з підметом <em>he</em>)." onclick="inspect(this)">himself</span> play. At first he sounded annoyed, then he smiled and thought, <span class="hl" data-info="<strong>I'm surprising myself!</strong> — «Я сам себе дивую!» Дуже жива фраза, коли вийшло краще, ніж очікував." onclick="inspect(this)">"Actually, I'm surprising myself!"</span> Later that evening, SpongeBob texted Sandy: <span class="hl" data-info="<strong>Enjoy yourself</strong> — гарно відпочинь / насолоджуйся моментом." onclick="inspect(this)">"Enjoy yourself on your weekend hike tomorrow!"</span>
+        </div>
+
+        <div class="inspector" id="inspector">
+          👆 Натисни на будь-яке жовте виділення в тексті.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>❓ Reading Comprehension Check</h2>
+
+        <div class="q-item">
+          <div class="q-prompt">1. Why does Sandy say "Make <strong>yourselves</strong> at home" instead of "yourself"?</div>
+          <select id="r1">
+            <option value="">-- обери відповідь --</option>
+            <option value="two">Because she is talking to two people (SpongeBob and Patrick)</option>
+            <option value="past">Because the story is in the Past Simple</option>
+            <option value="alone">Because she lives alone</option>
+          </select>
+          <button class="btn" onclick="checkSelect('r1', 'two', 'r1-fb', 10)">Перевірити</button>
+          <div class="feedback" id="r1-fb"></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-prompt">2. What does "all by herself" mean in paragraph 1?</div>
+          <select id="r2">
+            <option value="">-- обери відповідь --</option>
+            <option value="help">Without anyone else helping her</option>
+            <option value="fast">Very quickly</option>
+            <option value="secret">In secret from SpongeBob</option>
+          </select>
+          <button class="btn" onclick="checkSelect('r2', 'help', 'r2-fb', 10)">Перевірити</button>
+          <div class="feedback" id="r2-fb"></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-prompt">3. How did Squidward feel after listening to himself play?</div>
+          <select id="r3">
+            <option value="">-- обери відповідь --</option>
+            <option value="surprised">Pleasantly surprised by his own playing</option>
+            <option value="angry">Angry at Patrick</option>
+            <option value="sleepy">Too sleepy to finish</option>
+          </select>
+          <button class="btn" onclick="checkSelect('r3', 'surprised', 'r3-fb', 10)">Перевірити</button>
+          <div class="feedback" id="r3-fb"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SEMI-CONTROLLED -->
+    <section id="semi" class="section">
+      <div class="card">
+        <h2>🧩 Semi-Controlled Practice: Виправ помилку або допиши речення</h2>
+        <p>Натисни на підказку зі словами, щоб швидко вставити потрібний фрагмент у поле, або напиши власний варіант.</p>
+
+        <div class="chip-group">
+          <span class="word-chip" onclick="insertSnippet('s1', 'Help yourself!')">+ Help yourself!</span>
+          <span class="word-chip" onclick="insertSnippet('s1', 'Make yourself at home!')">+ Make yourself at home!</span>
+          <span class="word-chip" onclick="insertSnippet('s2', 'by myself')">+ by myself</span>
+          <span class="word-chip" onclick="insertSnippet('s3', 'I feel super tired')">+ I feel super tired</span>
+        </div>
+
+        <div class="q-item">
+          <div class="q-prompt">1. Твоя подруга прийшла до тебе в гості і дивиться на стіл зі снеками. Що ти їй скажеш?</div>
+          <input type="text" id="s1" style="width: 100%; max-width: 460px;" placeholder="Напиши фразу англійською..." />
+          <button class="btn mint" onclick="markSemiDone('s1-fb', 'Чудово! Підійде &quot;Help yourself!&quot; або &quot;Make yourself at home!&quot; (+10 XP).')">Зберегти відповідь</button>
+          <div class="feedback" id="s1-fb"></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-prompt">2. Переклади: «Я люблю готувати сніданок сама (без допомоги)».</div>
+          <input type="text" id="s2" style="width: 100%; max-width: 460px;" placeholder="I like making breakfast..." />
+          <button class="btn mint" onclick="markSemiDone('s2-fb', 'Супер! Варіант: &quot;I like making breakfast by myself.&quot; (+10 XP).')">Зберегти відповідь</button>
+          <div class="feedback" id="s2-fb"></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-prompt">3. Виправ помилку в реченні: <em>"I feel myself so sleepy after school."</em></div>
+          <input type="text" id="s3" style="width: 100%; max-width: 460px;" placeholder="Напиши правильне речення..." />
+          <button class="btn mint" onclick="markSemiDone('s3-fb', 'Правильно! Після feel займенник зайвий: &quot;I feel so sleepy after school.&quot; (+10 XP).')">Зберегти відповідь</button>
+          <div class="feedback" id="s3-fb"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SPEAKING & FREER PRACTICE -->
+    <section id="freer" class="section">
+      <div class="card">
+        <h2>🎤 Speaking Prompts (Bikini Bottom Roleplay &amp; Discussion)</h2>
+        <p>Використовуй картки для живого говоріння в парі з викладачем. Увімкни таймер на 60 секунд, щоб тренувати швидкість мовлення!</p>
+
+        <div class="timer-box">
+          <span>⏱️ Таймер: <span id="timer-display">01:00</span></span>
+          <button class="btn" onclick="startTimer()">Старт</button>
+          <button class="btn secondary" onclick="stopTimer()">Пауза</button>
+          <button class="btn secondary" onclick="resetTimer()">Скинути</button>
+        </div>
+
+        <div class="prompt-grid">
+          <div class="speak-card">
+            <span class="speak-tag">ROLEPLAY • KRUSTY KRAB</span>
+            <p><strong>Ситуація:</strong> Уяви, що ти працюєш у ресторані, а Губка Боб і Патрік замовили 50 бургерів. Поясни, як ти все встигаєш або що пішло не так.</p>
+            <small><em>Use: myself, themselves, help yourself</em></small>
+          </div>
+
+          <div class="speak-card">
+            <span class="speak-tag">PERSONAL • TEEN LIFE</span>
+            <p><strong>Питання:</strong> Які речі тобі подобається робити <strong>by yourself</strong> (наодинці), а що краще робити з друзями? Чому?</p>
+            <small><em>Use: by myself, enjoy yourself, together</em></small>
+          </div>
+
+          <div class="speak-card">
+            <span class="speak-tag">FUNNY STORY • MISTAKES</span>
+            <p><strong>Історія:</strong> Розкажи про кумедний випадок, коли ти помилилася або зробила щось незграбне — чи ти <strong>laugh at yourself</strong>?</p>
+            <small><em>Use: I laughed at myself, kick myself</em></small>
+          </div>
+
+          <div class="speak-card">
+            <span class="speak-tag">HOST &amp; GUEST</span>
+            <p><strong>Діалог:</strong> До тебе прийшла подруга робити проєкт або дивитися серіал. Розіграйте міні-сценку (4–6 реплік).</p>
+            <small><em>Use: Make yourself at home, help yourself</em></small>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>✍️ Freer Writing: «Мій ідеальний день у Бікіні Боттом (або вдома)»</h2>
+        <p>Напиши <strong>5–7 речень</strong> англійською. Обов'язково використай хоча б <strong>2 reflexive pronouns</strong> і <strong>1 вираз</strong> (наприклад, <em>help yourself, make yourself at home, by myself, enjoy yourself</em>).</p>
+
+        <textarea id="free-writing" placeholder="Start writing here... For example: Yesterday evening I stayed home by myself and..."></textarea>
+        <button class="btn mint" onclick="checkFreeWriting()">Перевірити наявність цільових слів</button>
+        <div class="feedback" id="free-fb"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let xp = 0;
+    const completedIds = new Set();
+
+    function addXpOnce(id, points) {
+      if (!completedIds.has(id)) {
+        completedIds.add(id);
+        xp = Math.min(100, xp + points);
+        updateXpUi();
+      }
+    }
+
+    function updateXpUi() {
+      document.getElementById("xp-score").textContent = xp;
+      document.getElementById("progress-fill").style.width = xp + "%";
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Controlled Select
+    function checkSelect(selectId, expected, fbId, pts) {
+      const val = document.getElementById(selectId).value;
+      const fb = document.getElementById(fbId);
+      if (!val) {
+        fb.textContent = "Спочатку обери варіант зі списку 😉";
+        fb.className = "feedback err";
+        return;
+      }
+      if (val === expected) {
+        fb.textContent = `✅ Правильно! (+${pts} XP)`;
+        fb.className = "feedback ok";
+        addXpOnce(selectId, pts);
+      } else {
+        fb.textContent = "❌ Спробуй ще раз! Зверни увагу на підмет речення.";
+        fb.className = "feedback err";
+      }
+    }
+
+    // Controlled Text
+    function checkText(inputId, allowedAnswers, fbId, pts) {
+      const raw = document.getElementById(inputId).value.trim().toLowerCase();
+      const fb = document.getElementById(fbId);
+      if (allowedAnswers.includes(raw)) {
+        fb.textContent = `✅ Супер! Точне влучання (+${pts} XP)`;
+        fb.className = "feedback ok";
+        addXpOnce(inputId, pts);
+      } else {
+        fb.textContent = `❌ Ще не зовсім. Перевір написання (підказка: закінчується на -self або -selves).`;
+        fb.className = "feedback err";
+      }
+    }
+
+    // Reading Inspector
+    function inspect(el) {
+      document.getElementById("inspector").innerHTML = el.dataset.info;
+      addXpOnce("read-" + el.textContent.trim(), 5);
+    }
+
+    // Semi-controlled
+    function insertSnippet(inputId, text) {
+      const inp = document.getElementById(inputId);
+      inp.value = inp.value ? inp.value + " " + text : text;
+      inp.focus();
+    }
+
+    function markSemiDone(fbId, msg) {
+      const fb = document.getElementById(fbId);
+      fb.innerHTML = `<span class="ok">✅ ${msg}</span>`;
+      addXpOnce(fbId, 10);
+    }
+
+    // Freer Writing Check
+    function checkFreeWriting() {
+      const text = document.getElementById("free-writing").value.toLowerCase();
+      const fb = document.getElementById("free-fb");
+      const reflexives = ["myself", "yourself", "himself", "herself", "itself", "ourselves", "yourselves", "themselves"];
+      const phrases = ["help yourself", "help yourselves", "make yourself at home", "make yourselves at home", "enjoy yourself", "by myself", "kick myself", "behave yourself"];
+
+      const foundRef = reflexives.filter((w) => text.includes(w));
+      const foundPhr = phrases.filter((p) => text.includes(p));
+
+      if (text.trim().length < 25) {
+        fb.textContent = "Напиши трохи більше — хоча б кілька речень англійською!";
+        fb.className = "feedback err";
+        return;
+      }
+
+      let status = [];
+      if (foundRef.length > 0) status.push(`знайдено reflexive: ${foundRef.join(", ")}`);
+      if (foundPhr.length > 0) status.push(`знайдено фразу: ${foundPhr.join(", ")}`);
+
+      if (foundRef.length >= 1) {
+        fb.textContent = `🎉 Чудовий текст! (${status.join(" | ")}) (+15 XP)`;
+        fb.className = "feedback ok";
+        addXpOnce("free-writing", 15);
+      } else {
+        fb.textContent = "Додай хоча б один reflexive pronoun (наприклад, myself, herself або by myself)!";
+        fb.className = "feedback err";
+      }
+    }
+
+    // Speaking Timer
+    let secondsLeft = 60;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (secondsLeft > 0) {
+          secondsLeft--;
+          renderTimer();
+        } else {
+          stopTimer();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function resetTimer() {
+      stopTimer();
+      secondsLeft = 60;
+      renderTimer();
+    }
+
+    function resetLesson() {
+      xp = 0;
+      completedIds.clear();
+      updateXpUi();
+      document.querySelectorAll("select").forEach((s) => (s.value = ""));
+      document.querySelectorAll("input[type='text'], textarea").forEach((i) => (i.value = ""));
+      document.querySelectorAll(".feedback").forEach((f) => {
+        f.textContent = "";
+        f.className = "feedback";
+      });
+      resetTimer();
+    }
+  </script>
+</body>
+</html>
